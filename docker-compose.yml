@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:                # Lista de containers
+  postgres:
+    image: postgres:16
+    container_name: meu-postgres
+    environment: 
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: senha123
+      POSTGRES_DB: meu-banco
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/data
+
+volumes:                 # Definição de volumes
+  meu-volume:
